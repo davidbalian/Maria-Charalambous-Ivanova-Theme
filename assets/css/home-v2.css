@@ -8,16 +8,6 @@
   --mci-home-v2-smilers-max-width: 1000px;
 }
 
-/* Preserve staggered fade-in for Why Choose Our Dental Clinic cards on mobile */
-@media (max-width: 768px) {
-  .home-v2-benefits__card.fade-in-delay-1 { transition-delay: 0.1s !important; }
-  .home-v2-benefits__card.fade-in-delay-2 { transition-delay: 0.2s !important; }
-  .home-v2-benefits__card.fade-in-delay-3 { transition-delay: 0.3s !important; }
-  .home-v2-benefits__card.fade-in-delay-4 { transition-delay: 0.4s !important; }
-  .home-v2-benefits__card.fade-in-delay-5 { transition-delay: 0.5s !important; }
-}
-
-
 /* Top Banner */
 .home-v2-banner {
   background-color: var(--mci-color-primary);
@@ -821,15 +811,12 @@
   border-radius: var(--mci-radius-lg);
   padding: var(--mci-spacing-xl);
   text-align: center;
-  transition: transform 0.3s var(--mci-ease-standard);
+  cursor: default;
 }
 
-.home-v2-benefits__card:hover {
-  transform: translateY(-4px);
-}
-
-.home-v2-benefits__card:active {
-  transform: scale(0.97);
+.home-v2-benefits__card.fade-in {
+  transform: none;
+  transition-property: opacity;
 }
 
 .home-v2-benefits__card-icon {

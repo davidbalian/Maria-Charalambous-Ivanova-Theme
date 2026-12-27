@@ -1,19 +1,12 @@
-/*
- * Shared fade-in animations for scroll-triggered reveal.
- * Used across homepage and inner pages.
- *
- * Buttons always use a wrapper <div class="fade-in"> — never .fade-in directly
- * on .btn — so the base .btn transition handles hover paint uninterrupted.
- */
-
+/* Put .fade-in on a wrapper for interactive controls. */
 .fade-in {
+  --mci-step: 0;
   opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity var(--mci-duration-fade-in) var(--mci-ease-standard)
-      var(--mci-fade-in-delay, 0s),
-    transform var(--mci-duration-fade-in) var(--mci-ease-standard)
-      var(--mci-fade-in-delay, 0s);
+  transform: translateY(4px);
+  transition-property: opacity, transform;
+  transition-duration: var(--mci-duration-fade-in);
+  transition-timing-function: var(--mci-ease-standard);
+  transition-delay: calc(var(--mci-step) * 35ms);
 }
 
 .fade-in.visible {
@@ -21,42 +14,25 @@
   transform: translateY(0);
 }
 
-.fade-in-delay-0 {
-  --mci-fade-in-delay: 0s;
-}
-.fade-in-delay-1 {
-  --mci-fade-in-delay: 0.1s;
-}
-.fade-in-delay-2 {
-  --mci-fade-in-delay: 0.2s;
-}
-.fade-in-delay-3 {
-  --mci-fade-in-delay: 0.3s;
-}
-.fade-in-delay-4 {
-  --mci-fade-in-delay: 0.4s;
-}
-.fade-in-delay-5 {
-  --mci-fade-in-delay: 0.5s;
-}
-.fade-in-delay-6 {
-  --mci-fade-in-delay: 0.6s;
-}
-.fade-in-delay-7 {
-  --mci-fade-in-delay: 0.7s;
-}
-.fade-in-delay-8 {
-  --mci-fade-in-delay: 0.8s;
-}
-.fade-in-delay-9 {
-  --mci-fade-in-delay: 0.9s;
-}
-.fade-in-delay-10 {
-  --mci-fade-in-delay: 1s;
+.fade-in-delay-1 { --mci-step: 1; }
+.fade-in-delay-2 { --mci-step: 2; }
+.fade-in-delay-3 { --mci-step: 3; }
+.fade-in-delay-4 { --mci-step: 4; }
+.fade-in-delay-5 { --mci-step: 5; }
+:is(.fade-in-delay-6, .fade-in-delay-7, .fade-in-delay-8, .fade-in-delay-9, .fade-in-delay-10) {
+  --mci-step: 6;
 }
 
-@media (max-width: 768px) {
-  [class*="fade-in-delay-"] {
-    --mci-fade-in-delay: 0s !important;
+.fade-in:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+@media print, (prefers-reduced-motion: reduce), (scripting: none) {
+  body .fade-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

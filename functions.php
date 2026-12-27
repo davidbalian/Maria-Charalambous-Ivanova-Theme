@@ -181,10 +181,7 @@ add_filter( 'script_loader_tag', 'mci_defer_scripts', 10, 3 );
  */
 function mci_async_styles( $html, $handle ) {
 	$async_handles = array(
-		'mci-animations',
-		'swiper',
 		'mci-home-v2-clinic-slider',
-		'mci-home-v2-hero-slider',
 		'mci-services-hero-slider',
 		'lightgallery',
 	);

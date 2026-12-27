@@ -125,51 +125,31 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	});
 
-	// Scroll-triggered fade-in animations
-	var observer = new IntersectionObserver(
-		function (entries) {
-			entries.forEach(function (entry) {
-				if (entry.isIntersecting) {
-					entry.target.classList.add('visible');
-					observer.unobserve(entry.target);
-				}
+	// CSS owns timing. Reveal a whole group in one frame without nested timers.
+	function reveal(target) {
+		if (target.hasAttribute('data-fade-stagger')) {
+			target.querySelectorAll('.fade-in').forEach(function (child) {
+				child.classList.add('visible');
 			});
-		},
-		{ root: null, rootMargin: '0px', threshold: 0.25 }
-	);
-	document.querySelectorAll('.fade-in').forEach(function (el) {
-		if (el.closest('[data-fade-stagger]')) return;
-		observer.observe(el);
-	});
+		}
+		target.classList.add('visible');
+	}
 
-	// Staggered cascade for children inside [data-fade-stagger] (e.g. benefits cards)
-	document.querySelectorAll('[data-fade-stagger]').forEach(function (container) {
-		var staggerObserver = new IntersectionObserver(
-			function (entries) {
-				entries.forEach(function (entry) {
-					if (entry.isIntersecting) {
-						var children = container.querySelectorAll('.fade-in');
-						children.forEach(function (child) {
-							var delayClass = Array.from(child.classList).find(function (c) {
-								return c.indexOf('fade-in-delay-') === 0;
-							});
-							var delayMs = 100;
-							if (delayClass) {
-								var n = parseInt(delayClass.replace('fade-in-delay-', ''), 10);
-								delayMs = n * 100;
-							}
-							setTimeout(function () {
-								child.classList.add('visible');
-							}, delayMs);
-						});
-						staggerObserver.unobserve(container);
-					}
-				});
-			},
-			{ root: null, rootMargin: '0px', threshold: 0.25 }
-		);
-		staggerObserver.observe(container);
-	});
+	var targets = document.querySelectorAll('.fade-in, [data-fade-stagger]');
+	if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		targets.forEach(reveal);
+	} else {
+		var observer = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (!entry.isIntersecting) return;
+				reveal(entry.target);
+				observer.unobserve(entry.target);
+			});
+		}, { threshold: 0.04 });
+		targets.forEach(function (el) {
+			if (!el.parentElement.closest('[data-fade-stagger]')) observer.observe(el);
+		});
+	}
 
 	// Header scroll toggle — top bar scrolls away naturally, nav is sticky
 	var header = document.querySelector('.site-header');
