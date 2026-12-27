@@ -8,7 +8,7 @@ The hero text band and scroll cue share an opacity entrance. The first slide sta
 
 ## Integration
 
-Version 1.7.8 includes the responsive benefits layout, inline icons and entrance timing. The dac-gallery plugin supplies the clinic photos, video and comparison lightbox. Keep it enabled. The Trustindex widget and review data remain in WordPress.
+Version 1.7.8 includes the responsive benefits layout, inline icons and entrance timing. From 1.8.0 the theme renders gallery media directly. See docs/gallery-media.md. The Trustindex widget and review data remain in WordPress.
 
 ## Verification
 

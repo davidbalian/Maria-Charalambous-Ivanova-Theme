@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MCI_THEME_VERSION', '1.7.8' );
+define( 'MCI_THEME_VERSION', '1.8.0' );
 
 /**
  * Theme setup.
@@ -52,6 +52,10 @@ require get_template_directory() . '/inc/whatsapp.php';
  * Editable image galleries (CPT + location-driven rendering).
  */
 require get_template_directory() . '/inc/galleries/bootstrap.php';
+require get_template_directory() . '/inc/galleries/clinic-media.php';
+if ( is_admin() ) {
+	require get_template_directory() . '/inc/galleries/clinic-admin.php';
+}
 
 /**
  * Media library "in use" indicator — green border on attached/referenced items.
@@ -80,12 +84,15 @@ function mci_enqueue_assets() {
 	wp_enqueue_style( 'mci-style', get_stylesheet_uri(), array(), MCI_THEME_VERSION );
 	wp_enqueue_style( 'mci-animations', get_template_directory_uri() . '/assets/css/animations.css', array( 'mci-style' ), MCI_THEME_VERSION );
 
-	// lightGallery — only on pages that use it (gallery page and front page before/after).
+	// Load the viewer only on the gallery page.
 	if ( is_page_template( 'page-gallery.php' ) || is_page( 'gallery' ) ) {
 		wp_enqueue_style( 'lightgallery', 'https://cdn.jsdelivr.net/npm/lightgallery@2.9.0/css/lightgallery-bundle.min.css', array(), '2.9.0' );
 		wp_enqueue_script( 'lightgallery', 'https://cdn.jsdelivr.net/npm/lightgallery@2.9.0/lightgallery.umd.js', array(), '2.9.0', true );
 		wp_enqueue_script( 'lg-thumbnail', 'https://cdn.jsdelivr.net/npm/lightgallery@2.9.0/plugins/thumbnail/lg-thumbnail.umd.js', array( 'lightgallery' ), '2.9.0', true );
 		wp_enqueue_script( 'lg-zoom', 'https://cdn.jsdelivr.net/npm/lightgallery@2.9.0/plugins/zoom/lg-zoom.umd.js', array( 'lightgallery' ), '2.9.0', true );
+		if ( ! mci_legacy_gallery_active() ) {
+			wp_enqueue_script( 'mci-viewer', get_template_directory_uri() . '/assets/js/gallery-viewer.js', array( 'lg-thumbnail', 'lg-zoom' ), MCI_THEME_VERSION, true );
+		}
 	}
 
 	// Home V2 CSS + Swiper (hero + clinic carousels).

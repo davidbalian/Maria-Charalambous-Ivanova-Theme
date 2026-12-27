@@ -30,6 +30,9 @@ final class MCI_Galleries_Locations {
 	 */
 	public static function all() {
 		return array(
+			'page_smiles' => 'Gallery page: Smile gallery',
+			'page_clinical' => 'Gallery page: Clinical close-ups',
+			'page_models' => 'Gallery page: Dental models',
 			self::HOME_BEFORE_AFTER  => __( 'Home: Before & After', 'maria-charalambous-ivanova' ),
 			self::HOME_CLINIC        => __( 'Home: The Clinic', 'maria-charalambous-ivanova' ),
 			self::PAGE_EMAX_VENEERS  => __( 'Gallery page: E.max Veneers', 'maria-charalambous-ivanova' ),

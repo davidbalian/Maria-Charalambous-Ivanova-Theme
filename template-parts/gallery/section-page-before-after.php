@@ -12,6 +12,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $items = MCI_Galleries_Repository::get_items_for_location( MCI_Galleries_Locations::PAGE_BEFORE_AFTER );
+$legacy = mci_legacy_gallery_active();
+if ( $legacy ) {
+	$comparison = (int) get_option( 'mci_migrated_comparison' );
+	$items = array_filter( $items, static function ( $row ) use ( $comparison ) {
+		return ! $comparison || ( $row['id'] ?? 0 ) !== $comparison;
+	} );
+}
 if ( empty( $items ) ) {
 	return;
 }
@@ -20,22 +27,8 @@ if ( empty( $items ) ) {
 	<div class="container">
 		<h2 class="gallery-section__heading fade-in fade-in-delay-0"><?php echo mci_t( 'Before &amp; After' ); ?></h2>
 		<div class="gallery-grid" id="page-gallery">
-			<?php foreach ( $items as $row ) : ?>
-				<?php
-				$width  = $row['width'] > 0 ? (int) $row['width'] : 400;
-				$height = $row['height'] > 0 ? (int) $row['height'] : 300;
-				$src    = '' !== $row['thumb_url'] ? $row['thumb_url'] : $row['url'];
-				?>
-				<div class="gallery-grid__item fade-in">
-					<img
-						src="<?php echo esc_url( $src ); ?>"
-						alt="<?php echo esc_attr( $row['alt'] ); ?>"
-						width="<?php echo esc_attr( (string) $width ); ?>"
-						height="<?php echo esc_attr( (string) $height ); ?>"
-						loading="lazy"
-						decoding="async"
-					>
-				</div>
+			<?php foreach ( $items as $index => $row ) : ?>
+				<?php mci_clinic_photo( $row, mci_t( 'Before &amp; After' ) . ' ' . ( $index + 1 ), true ); ?>
 			<?php endforeach; ?>
 		</div>
 	</div>

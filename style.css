@@ -4,7 +4,7 @@ Theme URI:
 Author: Balian Web Dev Co.
 Author URI: https://balian.cy/
 Description: A custom WordPress theme for Dr. Maria Charalambous-Ivanova.
-Version: 1.7.8
+Version: 1.8.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: maria-charalambous-ivanova
@@ -3276,3 +3276,15 @@ hr {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Media Library galleries and shared film */
+.dac-views { max-width: 1180px; margin: 0 auto; padding: 32px 5%; }
+.dac-views .dac-photo img { aspect-ratio: 3/2; object-fit: contain; background: #151311; }
+.dac-views .gallery-grid { align-items: center; }
+.dac-photo:focus-visible { outline: 3px solid #a89377; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .dac-views .gallery-grid { grid-template-columns: 1fr; }
+}
+#dac-film { text-align: center; padding: clamp(32px,5vw,72px) 16px; background: #f5f5f7; }
+#dac-film-title { margin: 0 0 24px; }
+#dac-film video { display: block; margin: auto; width: min(100%,360px,42svh); height: auto; border-radius: 20px; background: #201d1b; }

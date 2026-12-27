@@ -30,6 +30,8 @@ get_header(); ?>
 
 	<?php get_template_part( 'template-parts/home-v2/benefits' ); ?>
 
+	<?php mci_clinic_film(); ?>
+
 	<?php get_template_part( 'template-parts/gallery/section-home-before-after' ); ?>
 
 	<?php get_template_part( 'template-parts/home-v2/gentle-touch' ); ?>

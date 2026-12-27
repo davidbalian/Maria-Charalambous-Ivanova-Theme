@@ -26,6 +26,9 @@ $clinic_image_base = home_url( '/wp-content/uploads/2026/02/' );
 
 	<?php get_template_part( 'template-parts/gallery/section-page-emax-veneers' ); ?>
 
+	<?php mci_clinic_groups(); ?>
+	<?php mci_clinic_film(); ?>
+
 	<?php get_template_part( 'template-parts/gallery/section-page-before-after' ); ?>
 
 	<?php get_template_part( 'template-parts/gallery/section-page-clinic' ); ?>
