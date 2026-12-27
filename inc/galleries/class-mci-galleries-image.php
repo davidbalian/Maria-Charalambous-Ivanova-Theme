@@ -71,7 +71,6 @@ final class MCI_Galleries_Image {
 		return array(
 			'url'       => (string) $full[0],
 			'original'  => wp_get_attachment_url( $attachment_id ),
-			'id'        => $attachment_id,
 			'thumb_url' => (string) $thumb_url,
 			'alt'       => $alt,
 			'width'     => isset( $full[1] ) ? (int) $full[1] : 0,

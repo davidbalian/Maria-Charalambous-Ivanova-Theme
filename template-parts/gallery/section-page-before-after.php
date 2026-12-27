@@ -12,13 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $items = MCI_Galleries_Repository::get_items_for_location( MCI_Galleries_Locations::PAGE_BEFORE_AFTER );
-$legacy = mci_legacy_gallery_active();
-if ( $legacy ) {
-	$comparison = (int) get_option( 'mci_migrated_comparison' );
-	$items = array_filter( $items, static function ( $row ) use ( $comparison ) {
-		return ! $comparison || ( $row['id'] ?? 0 ) !== $comparison;
-	} );
-}
 if ( empty( $items ) ) {
 	return;
 }

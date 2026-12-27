@@ -17,18 +17,6 @@ function mci_film_settings() {
 		<?php if ( isset( $_GET['saved'] ) ) : ?>
 			<div class="notice notice-success"><p>Gallery settings saved.</p></div>
 		<?php endif; ?>
-		<?php if ( mci_legacy_gallery_active() ) : ?>
-			<?php if ( get_option( 'mci_media_imported' ) ) : ?>
-				<p>Import complete. 16 photos, one video and one poster copied. Deactivate Dental Art Clinic Gallery Film and Hero to use the theme.</p>
-			<?php else : ?>
-				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-					<input type="hidden" name="action" value="mci_import_media">
-					<?php wp_nonce_field( 'mci_import_media' ); ?>
-					<p>Copy the current plugin media into the Media Library and create editable gallery entries. The original files stay in place.</p>
-					<?php submit_button( 'Import clinic media' ); ?>
-				</form>
-			<?php endif; ?>
-		<?php endif; ?>
 		<p>This video appears on the homepage and gallery in all three languages. Removing the video hides both players. Library files are retained.</p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="mci_save_film">
@@ -83,15 +71,5 @@ add_action( 'admin_post_mci_save_film', static function () {
 		$settings[ $key ] = $id;
 	}
 	update_option( 'mci_clinic_film', $settings, false );
-	mci_film_return();
-} );
-
-add_action( 'admin_post_mci_import_media', static function () {
-	mci_film_authorize( 'mci_import_media' );
-	if ( ! mci_legacy_gallery_active() || get_option( 'mci_media_imported' ) ) {
-		wp_die( 'Migration not required.' );
-	}
-	require_once __DIR__ . '/import-clinic-media.php';
-	mci_import_clinic_media();
 	mci_film_return();
 } );

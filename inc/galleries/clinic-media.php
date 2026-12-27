@@ -1,11 +1,6 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-// Allow a staged cutover or rollback without duplicating sections.
-function mci_legacy_gallery_active() {
-	return function_exists( 'dac_photo_sections' );
-}
-
 function mci_clinic_labels() {
 	$labels = array(
 		'en' => array( 'Smile gallery', 'Clinical close-ups', 'Dental models', 'Smiles in motion', 'Open photo' ),
@@ -28,9 +23,6 @@ function mci_clinic_photo( $row, $fallback, $fade = false ) {
 }
 
 function mci_clinic_groups() {
-	if ( mci_legacy_gallery_active() ) {
-		return;
-	}
 	foreach ( array( 'page_smiles', 'page_clinical', 'page_models' ) as $index => $location ) {
 		$items = MCI_Galleries_Repository::get_items_for_location( $location );
 		if ( ! $items ) {
@@ -51,9 +43,6 @@ function mci_clinic_groups() {
 }
 
 function mci_clinic_film() {
-	if ( mci_legacy_gallery_active() ) {
-		return;
-	}
 	$media = get_option( 'mci_clinic_film', array() );
 	$url = wp_get_attachment_url( $media['video'] ?? 0 );
 	if ( empty( $media['video'] ) || ! $url ) {

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MCI_THEME_VERSION', '1.8.0' );
+define( 'MCI_THEME_VERSION', '1.8.1' );
 
 /**
  * Theme setup.
@@ -90,9 +90,7 @@ function mci_enqueue_assets() {
 		wp_enqueue_script( 'lightgallery', 'https://cdn.jsdelivr.net/npm/lightgallery@2.9.0/lightgallery.umd.js', array(), '2.9.0', true );
 		wp_enqueue_script( 'lg-thumbnail', 'https://cdn.jsdelivr.net/npm/lightgallery@2.9.0/plugins/thumbnail/lg-thumbnail.umd.js', array( 'lightgallery' ), '2.9.0', true );
 		wp_enqueue_script( 'lg-zoom', 'https://cdn.jsdelivr.net/npm/lightgallery@2.9.0/plugins/zoom/lg-zoom.umd.js', array( 'lightgallery' ), '2.9.0', true );
-		if ( ! mci_legacy_gallery_active() ) {
-			wp_enqueue_script( 'mci-viewer', get_template_directory_uri() . '/assets/js/gallery-viewer.js', array( 'lg-thumbnail', 'lg-zoom' ), MCI_THEME_VERSION, true );
-		}
+		wp_enqueue_script( 'mci-viewer', get_template_directory_uri() . '/assets/js/gallery-viewer.js', array( 'lg-thumbnail', 'lg-zoom' ), MCI_THEME_VERSION, true );
 	}
 
 	// Home V2 CSS + Swiper (hero + clinic carousels).
