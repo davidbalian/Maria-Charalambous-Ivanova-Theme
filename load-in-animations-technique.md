@@ -8,7 +8,7 @@ The hero text band and scroll cue share an opacity entrance. The first slide sta
 
 ## Integration
 
-Production theme 1.7.6 uses WordPress Additional CSS for entrance timing and the dac-gallery plugin for hero stability. When deploying this source, retain the responsive card and icon rules beginning at the Clinic benefits comment. Retire the duplicate motion overrides only after confirming the theme assets are active. Preserve the gallery plugin's photos and video.
+Version 1.7.8 includes the responsive benefits layout, inline icons and entrance timing. The dac-gallery plugin supplies the clinic photos, video and comparison lightbox. Keep it enabled. The Trustindex widget and review data remain in WordPress.
 
 ## Verification
 
