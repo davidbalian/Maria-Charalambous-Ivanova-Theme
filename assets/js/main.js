@@ -412,3 +412,19 @@ document.addEventListener('play', function (event) {
 		if (video !== current && !video.paused) video.pause();
 	});
 }, true);
+
+// Pause each film independently when it leaves the viewport. Only the viewer resumes it.
+document.addEventListener('DOMContentLoaded', function () {
+	var films = document.querySelectorAll('#dac-film video');
+	if (!films.length || !window.IntersectionObserver) return;
+
+	var observer = new IntersectionObserver(function (entries) {
+		entries.forEach(function (entry) {
+			var video = entry.target;
+			if (!entry.isIntersecting && !video.paused && video !== document.pictureInPictureElement) {
+				video.pause();
+			}
+		});
+	});
+	films.forEach(function (video) { observer.observe(video); });
+});
