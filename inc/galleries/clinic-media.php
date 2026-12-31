@@ -48,7 +48,7 @@ function mci_clinic_groups() {
 function mci_clinic_film() {
 	$media = get_option( 'mci_clinic_film', array() );
 	$films = array();
-	foreach ( array( '', '2' ) as $suffix ) {
+	foreach ( array( '2', '' ) as $suffix ) {
 		$id = absint( $media[ 'video' . $suffix ] ?? 0 );
 		$url = $id ? wp_get_attachment_url( $id ) : false;
 		if ( ! $url ) {

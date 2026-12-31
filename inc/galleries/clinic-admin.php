@@ -21,7 +21,7 @@ function mci_film_settings() {
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="mci_save_film">
 			<?php wp_nonce_field( 'mci_save_film' ); ?>
-			<?php foreach ( array( 'video' => 'Video 1', 'poster' => 'Poster 1', 'video2' => 'Video 2', 'poster2' => 'Poster 2' ) as $key => $label ) :
+			<?php foreach ( array( 'video2' => 'Video 1', 'poster2' => 'Poster 1', 'video' => 'Video 2', 'poster' => 'Poster 2' ) as $key => $label ) :
 				$id = absint( $media[ $key ] ?? 0 );
 				?>
 				<fieldset data-film="<?php echo esc_attr( rtrim( $key, '2' ) ); ?>">
