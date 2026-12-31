@@ -17,6 +17,9 @@ function mci_clinic_photo( $row, $fallback, $fade = false ) {
 		href="<?php echo esc_url( $row['original'] ?? $row['url'] ); ?>"
 		aria-label="<?php echo esc_attr( mci_clinic_labels()[4] . ' — ' . $alt ); ?>">
 		<img src="<?php echo esc_url( $row['thumb_url'] ?: $row['url'] ); ?>"
+			<?php if ( ! $fade && ! empty( $row['width'] ) && ! empty( $row['height'] ) ) : ?>
+				width="<?php echo absint( $row['width'] ); ?>" height="<?php echo absint( $row['height'] ); ?>"
+			<?php endif; ?>
 			alt="<?php echo esc_attr( $alt ); ?>" loading="lazy" decoding="async">
 	</a>
 	<?php

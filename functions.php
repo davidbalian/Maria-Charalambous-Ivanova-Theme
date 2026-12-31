@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MCI_THEME_VERSION', '1.8.1' );
+define( 'MCI_THEME_VERSION', '1.8.2' );
 
 /**
  * Theme setup.
