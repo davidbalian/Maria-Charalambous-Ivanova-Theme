@@ -402,3 +402,13 @@ document.addEventListener('DOMContentLoaded', function () {
 		setInterval(updateClinicStatus, 60000);
 	}
 });
+
+// Native play events do not bubble. Capture them before playback overlaps.
+document.addEventListener('play', function (event) {
+	var current = event.target;
+	if (!(current instanceof HTMLVideoElement) || current.paused || !current.matches('#dac-film video')) return;
+
+	document.querySelectorAll('#dac-film video').forEach(function (video) {
+		if (video !== current && !video.paused) video.pause();
+	});
+}, true);
